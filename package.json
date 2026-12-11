@@ -1,0 +1,56 @@
+{
+  "name": "map-md",
+  "version": "0.1.0",
+  "description": "Give your agent a list of places, get an illustrated map to print. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "map-md": "cli/map-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "skill-kit check",
+    "print-check": "skill-kit print-check",
+    "site": "node scripts/build-site.mjs",
+    "og": "skill-kit og",
+    "shots": "skill-kit shots"
+  },
+  "devDependencies": {
+    "skill-kit": "github:isatimur/skill-kit#v1"
+  },
+  "skill-kit": {
+    "iconBg": "#f6f0e3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "map",
+    "walking-map",
+    "print",
+    "html",
+    "pdf",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/map-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/map-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/map-md/issues"
+  },
+  "license": "MIT"
+}

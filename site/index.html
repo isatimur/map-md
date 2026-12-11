@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map · Give your agent a list of places, get an illustrated map to print.</title>
+<meta name="description" content="Give your agent a list of places, get an illustrated map to print. An open-source agent skill and zero-dependency Node CLI. A drawing, not a navigation map.">
+<link rel="canonical" href="https://isatimur.github.io/map-md/">
+<meta name="theme-color" content="#f6f0e3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Map">
+<meta property="og:description" content="Give your agent a list of places, get an illustrated map to print.">
+<meta property="og:url" content="https://isatimur.github.io/map-md/">
+<meta property="og:image" content="https://isatimur.github.io/map-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Map: an illustrated walking map with a dotted route, drawn by the map-md engine.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="map-md home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 16l17-6 18 6 17-6v38l-17 6-18-6-17 6z" fill="#e4ebd0" stroke="#2f4a26" stroke-width="4" stroke-linejoin="round"/><path d="M23 10v38M41 16v38" stroke="#2f4a26" stroke-width="3.5"/></svg>
+      map
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="https://github.com/isatimur/map-md">GitHub</a></li>
+        <li><a class="nav-cta" href="#install">Install</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="mega">map</h1>
+        <p class="pitch">Give your agent a list of places, get an illustrated map to print.</p>
+        <p class="lede">Name your stops. Your agent writes a small JSON file, and the engine draws the paper: streets, parks, a numbered dotted route, a small icon for every kind of place, a legend, a compass and a scale note.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/map-md"><code>npx github:isatimur/map-md help</code></a>
+        </div>
+        <p class="honest">The map is a drawing, not a navigation map. It draws only the places you give it.</p>
+        <ul class="feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><b>Agent-ready</b>A skill for Claude Code, Cursor, Codex and more.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l6 6-6 6M12 18h8"/></svg><b>Zero-dependency</b>One Node script. No tiles, no network, no keys.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg><b>Open source</b>MIT licence. Five themes, four papers.</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <a href="examples/sunday-walk-sage.html"><img src="shots/sage.jpg" width="1798" height="1270" fetchpriority="high" alt="An illustrated walking map titled Sunday Walk: soft paper, drawn streets and a river, small houses, six numbered stops joined by a dotted rust route, a legend and a compass. The stop list sits at the right."></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="band" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="section-lede">Three steps. Every picture on this page is real engine output.</p>
+      <ol class="steps">
+        <li>
+          <h3>Tell your agent the places</h3>
+          <p>Names, a short note, a kind such as cafe, park or viewpoint, and where each one is.</p>
+          <blockquote class="ask">&ldquo;Map my Sunday walk through Fernhill: coffee at Corner Cup, the print room, then the green.&rdquo;</blockquote>
+        </li>
+        <li>
+          <h3>It writes map.json</h3>
+          <p>Stops, plus streets, rivers and parks if you have them. The engine checks every field.</p>
+<pre><code>{ "title": "Sunday Walk",
+  "stops": [
+    { "name": "Corner Cup",
+      "kind": "cafe",
+      "x": 15, "y": 25 } ] }</code></pre>
+        </li>
+        <li>
+          <h3>Render, print, share</h3>
+          <p>One HTML file for A4, A3, US Letter or a folded A5 leaflet. Labels never overlap a marker or each other.</p>
+<pre><code>npx github:isatimur/map-md render map.json</code></pre>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes</h2>
+      <p class="section-lede">Each theme has its own type, palette and drawing manner. Open one to see the page itself.</p>
+      <div class="themes">
+        <figure>
+          <a href="examples/sunday-walk-sage.html"><img src="shots/sage.jpg" width="1798" height="1270" loading="lazy" alt="Sage and paper theme: soft paper, sage greens, a rust dotted route, marker-pen title"></a>
+          <figcaption><b>sage</b> Soft paper, sage greens, a marker-pen title.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/sunday-walk-atlas.html"><img src="shots/atlas.jpg" width="1798" height="1270" loading="lazy" alt="Atlas theme: tan parchment, serif capitals and a dashed oxblood route"></a>
+          <figcaption><b>atlas</b> Old atlas parchment, serif capitals.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/sunday-walk-blueprint.html"><img src="shots/blueprint.jpg" width="1798" height="1270" loading="lazy" alt="Blueprint theme: white lines on deep blue with yellow route markers"></a>
+          <figcaption><b>blueprint</b> White lines on deep blue.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/sunday-walk-picnic.html"><img src="shots/picnic.jpg" width="1798" height="1270" loading="lazy" alt="Picnic theme: cream paper, bright grass and sea, chunky rounded type"></a>
+          <figcaption><b>picnic</b> Cream paper, bright colour, rounded type.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/sunday-walk-ink.html"><img src="shots/ink.jpg" width="1798" height="1270" loading="lazy" alt="Ink theme: black ink on white paper with a red route, made for photocopying"></a>
+          <figcaption><b>ink</b> Black on white, for the office printer.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="papers" class="band" aria-labelledby="papers-title">
+    <div class="wrap papers">
+      <div>
+        <h2 id="papers-title">Four papers, one of them folds</h2>
+        <ul class="paper-list">
+          <li><b>A4</b> and <b>US Letter</b>: the map and the stop list on one sheet, landscape or portrait.</li>
+          <li><b>A3</b>: the same map, drawn larger for a wall.</li>
+          <li><b>Leaflet</b>: print one A4 sheet on both sides and fold it to A5. The cover and the stop list sit on the outside, the map inside.</li>
+        </ul>
+        <p class="note">Print with margins &ldquo;None&rdquo; and &ldquo;Background graphics&rdquo; on. <code>pdf</code> works when Playwright is installed.</p>
+      </div>
+      <div class="leaflet-pair shots">
+        <figure><a href="examples/sunday-walk-leaflet.html"><img src="shots/leaflet-outside.jpg" width="1798" height="1272" loading="lazy" alt="The outside of the folded leaflet: the stop list on the back, the cover with the title on the front"></a></figure>
+        <figure><a href="examples/sunday-walk-leaflet.html"><img src="shots/leaflet-inside.jpg" width="1798" height="1272" loading="lazy" alt="The inside of the folded leaflet: the whole map across the open sheet"></a></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Examples</h2>
+      <p class="section-lede">Six invented places, including one in Arabic and one in Japanese. Each file is in <code>examples/</code>.</p>
+      <div class="shots">
+        <figure><a href="examples/sunday-walk-sage.html"><img src="shots/ex-sunday-walk.jpg" width="1798" height="1270" loading="lazy" alt="Sunday Walk, six stops through Fernhill, in the sage theme"></a><figcaption><b>Sunday Walk</b> sage, A4</figcaption></figure>
+        <figure><a href="examples/harbour-crawl-atlas.html"><img src="shots/ex-harbour-crawl.jpg" width="1798" height="1270" loading="lazy" alt="Port Merrow Harbour Crawl in the atlas theme"></a><figcaption><b>Harbour Crawl</b> atlas, A4</figcaption></figure>
+        <figure><a href="examples/old-souq-sage.html"><img src="shots/ex-old-souq.jpg" width="1798" height="1270" loading="lazy" alt="An Arabic old market tour, set right to left"></a><figcaption><b>Old Souq</b> Arabic, right to left</figcaption></figure>
+        <figure><a href="examples/teramachi-walk-ink.html"><img src="shots/ex-teramachi-walk.jpg" width="1798" height="1270" loading="lazy" alt="A Japanese temple street walk in black ink"></a><figcaption><b>Teramachi Walk</b> ink, Japanese</figcaption></figure>
+        <figure><a href="examples/treasure-trail-picnic.html"><img src="shots/ex-treasure-trail.jpg" width="1798" height="1270" loading="lazy" alt="The outside of a treasure trail leaflet in the picnic theme"></a><figcaption><b>Treasure Trail</b> picnic, folded leaflet</figcaption></figure>
+        <figure><a href="examples/after-dark-blueprint.html"><img src="shots/ex-after-dark.jpg" width="1270" height="1797" loading="lazy" alt="An after-dark bar crawl in the blueprint theme, portrait"></a><figcaption><b>After Dark</b> blueprint, portrait</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="band" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/map-md
+/plugin install map-md@map-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/map-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/map-md render map.json --out map.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. The engine makes no network calls; the page only loads Google Fonts for its lettering.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">map</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/map-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

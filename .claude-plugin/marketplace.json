@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "map-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Give your agent a list of places, get an illustrated map to print. Install via /plugin marketplace add isatimur/map-md or npx skills add isatimur/map-md.",
+  "plugins": [
+    {
+      "name": "map-md",
+      "source": "./",
+      "description": "map-md skill: places → JSON → validate → theme previews → one print-ready illustrated map.",
+      "homepage": "https://isatimur.github.io/map-md/",
+      "license": "MIT",
+      "keywords": ["print", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

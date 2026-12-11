@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/map-md/main/schema/map-md.schema.json",
+  "title": "Sunday Walk",
+  "subtitle": "Six stops through Fernhill, at an easy pace",
+  "theme": "sage",
+  "paper": "a4",
+  "lang": "en",
+  "listTitle": "The stops",
+  "scale": "About ten minutes between stops",
+  "footer": "Drawn for the Fernhill Walking Club · a drawing, not a navigation map",
+  "legend": { "cafe": "coffee", "church": "chapel" },
+  "stops": [
+    { "name": "Corner Cup", "kind": "cafe", "note": "Start here. Flat whites and a cinnamon knot.", "x": 13, "y": 20 },
+    { "name": "The Print Room", "kind": "gallery", "note": "Linocuts by local artists. Free entry.", "x": 44, "y": 22 },
+    { "name": "Willow Green", "kind": "park", "note": "Cross the footbridge and feed the ducks.", "x": 87, "y": 27 },
+    { "name": "Daro's Table", "kind": "food", "note": "Lunch on the terrace. Book for more than four.", "x": 86, "y": 57 },
+    { "name": "St Odo's Chapel", "kind": "church", "note": "Open until four. Climb the tower for the bells.", "x": 67, "y": 80 },
+    { "name": "Heron Steps", "kind": "viewpoint", "note": "Finish by the water as the light goes.", "x": 30, "y": 93 }
+  ],
+  "parks": [
+    { "name": "Linden Park", "points": [[29, 44], [47, 39], [56, 50], [53, 70], [37, 75], [26, 62]] },
+    { "points": [[76, 12], [104, 8], [112, 38], [96, 44], [79, 37]] },
+    { "points": [[-12, 96], [8, 104], [24, 118], [-12, 124]] }
+  ],
+  "rivers": [
+    { "name": "Fern Brook", "width": 6, "points": [[-22, 82], [-4, 90], [12, 103], [30, 114], [52, 126]] }
+  ],
+  "streets": [
+    { "name": "Mill Road", "kind": "main", "points": [[-22, 35], [22, 33], [61, 35], [122, 31]] },
+    { "name": "Station Street", "kind": "main", "points": [[63, -45], [61, 35], [62, 60], [58, 128]] },
+    { "points": [[-22, 6], [40, 3], [122, 6]] },
+    { "name": "Fennel Street", "points": [[20, -45], [22, 33], [24, 64], [20, 128]] },
+    { "points": [[80, -45], [77, 37], [78, 62], [81, 128]] },
+    { "points": [[-22, 64], [24, 64]] },
+    { "name": "Tanner Lane", "points": [[56, 60], [78, 62], [122, 64]] },
+    { "name": "Brook Lane", "points": [[-22, 80], [24, 84], [60, 88], [122, 85]] },
+    { "points": [[39, -45], [40, 3], [38, 34]] },
+    { "points": [[98, 44], [99, 128]] },
+    { "points": [[2, -45], [3, 64], [-2, 82]] },
+    { "kind": "lane", "points": [[22, 19], [62, 20]] },
+    { "kind": "lane", "points": [[62, 47], [78, 48]] },
+    { "kind": "lane", "points": [[3, 48], [23, 49]] },
+    { "kind": "lane", "points": [[40, 86], [42, 128]] },
+    { "kind": "lane", "points": [[78, 74], [122, 75]] },
+    { "kind": "lane", "points": [[62, 72], [78, 74]] },
+    { "kind": "path", "points": [[28, 58], [40, 55], [54, 60]] },
+    { "kind": "path", "points": [[82, 16], [92, 30], [106, 34]] }
+  ],
+  "labels": [
+    { "text": "Fernhill", "x": 30, "y": 11 },
+    { "text": "Oak Rise", "x": 70, "y": 11 },
+    { "text": "Alder Heights", "x": 11, "y": 55 },
+    { "text": "Eastgate", "x": 93, "y": 70 },
+    { "text": "Brookside", "x": 50, "y": 96 }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/map-md/main/schema/map-md.schema.json",
+  "title": "After Dark",
+  "subtitle": "Noodles, records and a rooftop",
+  "theme": "blueprint",
+  "paper": "a4",
+  "orientation": "portrait",
+  "lang": "en",
+  "listTitle": "Tonight",
+  "scale": "Each square is about one block",
+  "footer": "Kiln Quarter is an invented district · a drawing, not a navigation map",
+  "north": 20,
+  "stops": [
+    { "name": "Kiln Street Station", "kind": "station", "note": "Meet under the clock at seven.", "x": 12, "y": 8 },
+    { "name": "Noodle Bar Sumi", "kind": "food", "note": "Counter seats only. Order the sesame broth.", "x": 46, "y": 16 },
+    { "name": "Night Owl Books", "kind": "books", "note": "Open late. The poetry shelf is at the back.", "x": 84, "y": 27 },
+    { "name": "Cellar Nine", "kind": "music", "note": "Records from nine. Stairs down past the blue door.", "x": 62, "y": 45 },
+    { "name": "The Low Light", "kind": "bar", "note": "Quiet tables and a long list of teas and tonics.", "x": 22, "y": 54 },
+    { "name": "Arcade Market", "kind": "market", "note": "Dumplings, pickles and paper lanterns.", "x": 38, "y": 76 },
+    { "name": "Hale House Roof", "kind": "viewpoint", "note": "Take the lift to floor twelve for the skyline.", "x": 80, "y": 72 },
+    { "name": "Tram Stop East", "kind": "home", "note": "Night trams run every twenty minutes.", "x": 70, "y": 95 }
+  ],
+  "streets": [
+    { "name": "Kiln Street", "kind": "main", "points": [[-30, 10], [30, 12], [70, 10], [130, 13]] },
+    { "name": "Foundry Avenue", "kind": "main", "points": [[54, -50], [52, 30], [54, 62], [50, 140]] },
+    { "name": "Lantern Row", "points": [[-30, 36], [52, 34], [130, 38]] },
+    { "name": "Hale Street", "points": [[-30, 64], [54, 62], [130, 66]] },
+    { "points": [[-30, 86], [50, 88], [130, 86]] },
+    { "points": [[14, -50], [12, 36], [14, 64], [10, 140]] },
+    { "points": [[92, -50], [94, 38], [92, 66], [94, 140]] },
+    { "kind": "lane", "points": [[32, 12], [33, 34]] },
+    { "kind": "lane", "points": [[72, 10], [72, 37]] },
+    { "kind": "lane", "points": [[33, 62], [32, 88]] },
+    { "kind": "lane", "points": [[73, 65], [72, 87]] },
+    { "kind": "lane", "points": [[12, 49], [52, 48]] },
+    { "kind": "path", "points": [[54, 74], [72, 76], [93, 74]] }
+  ],
+  "parks": [
+    { "name": "Tile Yard", "points": [[58, 16], [70, 15], [70, 31], [57, 30]] },
+    { "points": [[-6, 68], [9, 68], [9, 84], [-6, 84]] }
+  ],
+  "rivers": [
+    { "name": "Slip Canal", "width": 4, "points": [[-30, 100], [20, 102], [60, 106], [130, 104]] }
+  ],
+  "labels": [
+    { "text": "Kiln Quarter", "x": 30, "y": 24 },
+    { "text": "The Works", "x": 76, "y": 55 }
+  ]
+}

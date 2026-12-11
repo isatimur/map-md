@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/map-md/main/schema/map-md.schema.json",
+  "title": "Port Merrow Harbour Crawl",
+  "subtitle": "Seven stops from the halt to the light",
+  "theme": "atlas",
+  "paper": "a4",
+  "lang": "en",
+  "listTitle": "Ports of call",
+  "footer": "The Isle of Vessay is an invented place · a drawing, not a navigation map",
+  "units": "metric",
+  "stops": [
+    { "name": "Quay Halt", "kind": "station", "note": "The last train back leaves at dusk.", "lat": 47.204, "lon": -27.509 },
+    { "name": "Fish Market", "kind": "market", "note": "Smoked herring on rye, eaten standing.", "lat": 47.2031, "lon": -27.5052 },
+    { "name": "Marta's Oven", "kind": "bakery", "note": "Saffron buns, warm until noon.", "lat": 47.2048, "lon": -27.5018 },
+    { "name": "Net Loft Museum", "kind": "museum", "note": "Three floors of ropes, floats and charts.", "lat": 47.2027, "lon": -27.4992 },
+    { "name": "The Bent Anchor", "kind": "bar", "note": "Dark ale and a view of the slipway.", "lat": 47.2017, "lon": -27.502 },
+    { "name": "Merrow Light", "kind": "landmark", "note": "Ninety steps to the lamp room.", "lat": 47.1999, "lon": -27.4973 },
+    { "name": "Shingle Cove", "kind": "beach", "note": "Skim stones and wait for the tide.", "lat": 47.2008, "lon": -27.5078 }
+  ],
+  "route": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    [47.2006, -27.502],
+    7
+  ],
+  "water": [
+    { "name": "Merrow Bay", "points": [[47.2, -27.525], [47.2003, -27.511], [47.1999, -27.505], [47.2003, -27.5005], [47.1992, -27.496], [47.1986, -27.486], [47.193, -27.486], [47.193, -27.525]] }
+  ],
+  "parks": [
+    { "name": "Chapel Green", "points": [[47.2056, -27.5066], [47.2056, -27.503], [47.2044, -27.503], [47.2044, -27.5066]] },
+    { "points": [[47.2024, -27.4975], [47.2026, -27.4935], [47.2008, -27.493], [47.2006, -27.4965]] }
+  ],
+  "streets": [
+    { "name": "Quay Road", "kind": "main", "points": [[47.2013, -27.525], [47.2014, -27.509], [47.201, -27.504], [47.2011, -27.4995], [47.2003, -27.496], [47.1997, -27.486]] },
+    { "name": "Chandler Street", "kind": "main", "points": [[47.204, -27.525], [47.204, -27.509], [47.2035, -27.504], [47.2031, -27.499], [47.2029, -27.486]] },
+    { "name": "High Row", "points": [[47.206, -27.525], [47.2059, -27.502], [47.2057, -27.486]] },
+    { "name": "Oven Lane", "points": [[47.21, -27.5024], [47.2059, -27.5025], [47.2035, -27.5032], [47.2011, -27.5036]] },
+    { "name": "Rope Walk", "points": [[47.21, -27.5072], [47.204, -27.5072], [47.2014, -27.507]] },
+    { "points": [[47.21, -27.4984], [47.2031, -27.4988], [47.2011, -27.4995]] },
+    { "points": [[47.21, -27.512], [47.204, -27.5118], [47.2014, -27.5116]] },
+    { "points": [[47.21, -27.493], [47.203, -27.4928]] },
+    { "kind": "lane", "points": [[47.2025, -27.5071], [47.2023, -27.5034]] },
+    { "kind": "lane", "points": [[47.2048, -27.5024], [47.2046, -27.4986]] },
+    { "kind": "lane", "points": [[47.207, -27.525], [47.2072, -27.486]] },
+    { "kind": "path", "points": [[47.2012, -27.509], [47.2008, -27.5078], [47.2005, -27.506]] }
+  ],
+  "labels": [
+    { "text": "Old Town", "lat": 47.2051, "lon": -27.4955 },
+    { "text": "The Quays", "lat": 47.2022, "lon": -27.5104 }
+  ]
+}
