@@ -195,6 +195,11 @@ export function layoutMap(doc, { W, H, k, theme, rtl = false }) {
   const onRoute = (b) => routeDots.reduce((n, p) => n + (pointIn(p, b) ? 1 : 0), 0);
   const lineDots = [...streets, ...rivers].flatMap((o) => (o.pts.length > 1 ? densify(o.pts, 2.5 * k) : []));
   const onLines = (b) => lineDots.reduce((n, p) => n + (pointIn(p, b) ? 1 : 0), 0);
+  // How many streets and rivers a label box crosses, counting the road's own width.
+  // `skip` is the line a label runs along: it sits beside it by design.
+  const drawn = [...streets, ...rivers].filter((o) => o.pts.length > 1).map((o) => ({ o, dots: densify(o.pts, 0.7 * k), half: o.width / 2 }));
+  const crossed = (b, skip) => drawn.reduce((n, d) => n + (d.o !== skip && d.dots.some((p) => pointIn(p, grow(b, d.half))) ? 1 : 0), 0);
+  const CROSS = 6;
 
   // 1. Stop names, crowded stops first.
   const labelFs = 3.3 * k;
@@ -218,7 +223,7 @@ export function layoutMap(doc, { W, H, k, theme, rtl = false }) {
       spots.forEach(([dx, dy], rank) => {
         const box = { x: s.x + dx - w / 2, y: s.y + dy - h / 2, w, h };
         if (!free(box, 0.9 * k)) return;
-        const cost = rank + onRoute(box) * 3 + onLines(box) * 0.8 + (lines !== shapes[0] ? 2 : 0);
+        const cost = rank + onRoute(box) * 3 + onLines(box) * 0.8 + crossed(box) * CROSS + (lines !== shapes[0] ? 2 : 0);
         if (!best || cost < best.cost) best = { cost, box, lines };
       });
       if (best && best.cost < 4) break;
@@ -261,7 +266,7 @@ export function layoutMap(doc, { W, H, k, theme, rtl = false }) {
     nudges.forEach(([nx, ny], rank) => {
       const box = { x: cx + nx * 5 * k - w / 2, y: cy + ny * 4 * k - h / 2, w, h };
       if (!free(box, 0.9 * k)) return;
-      const cost = rank * 1.2 + onRoute(box) * 2 + onLines(box);
+      const cost = rank * 1.2 + onRoute(box) * 2 + onLines(box) + crossed(box) * CROSS;
       if (!best || cost < best.cost) best = { cost, box };
     });
     if (!best) return false;
@@ -289,7 +294,7 @@ export function layoutMap(doc, { W, H, k, theme, rtl = false }) {
       const cx = at.x + Math.sin(angle) * offset;
       const cy = at.y - Math.cos(angle) * offset;
       const box = turnedBox(cx, cy, w, h, angle);
-      if (!free(box, 0.7 * k)) continue;
+      if (!free(box, 0.7 * k) || crossed(box, o)) continue;
       labels.push({ type, lines: [text], size, spacing, angle, cx, cy, tw: w, ...box });
       taken.push(box);
       return;
