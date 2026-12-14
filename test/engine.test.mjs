@@ -93,6 +93,40 @@ test('every example in every theme, paper and orientation: no label, marker or i
   assert.ok(n >= 5 * 5 * 7);
 });
 
+test('labels keep off street and river lines: street and river names never cross another line, other labels almost never', () => {
+  const hits = (a, b, box, half) => {
+    const n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.2));
+    for (let i = 0; i <= n; i++) {
+      const x = a[0] + ((b[0] - a[0]) * i) / n;
+      const y = a[1] + ((b[1] - a[1]) * i) / n;
+      if (x >= box.x - half && x <= box.x + box.w + half && y >= box.y - half && y <= box.y + box.h + half) return true;
+    }
+    return false;
+  };
+  let alongCrossings = 0;
+  let otherCrossings = 0;
+  let checked = 0;
+  for (const f of examples) {
+    const { layout } = layoutFor(load(f), { theme: 'sage' });
+    const lines = [...layout.streets, ...layout.rivers].filter((o) => o.pts.length > 1);
+    const boxes = [
+      ...layout.stops.filter((s) => s.label).map((s) => ({ type: 'stop', ...s.label })),
+      ...layout.labels.map((l) => ({ type: l.type, own: l.type === 'street' || l.type === 'river' ? l.lines[0].toLowerCase() : null, ...l })),
+    ];
+    for (const b of boxes) {
+      checked++;
+      for (const o of lines) {
+        if (b.own && o.name && o.name.toLowerCase() === b.own) continue;
+        const cross = o.pts.some((p, i) => i > 0 && hits(o.pts[i - 1], p, b, o.width / 2));
+        if (cross) (b.own ? (alongCrossings++) : (otherCrossings++));
+      }
+    }
+  }
+  assert.ok(checked > 50);
+  assert.equal(alongCrossings, 0, 'a street or river name never crosses another street or river');
+  assert.ok(otherCrossings <= 10, `stop and area names crossing a street: ${otherCrossings} (was 39 before placement avoided lines)`);
+});
+
 test('the collision check catches an overlap', () => {
   const { layout } = layoutFor(base, {});
   assert.deepEqual(collisions(layout), []);

@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- Place, area and stop names no longer cross street and river lines when a clear spot exists. Street and river names never cross another line.
+
 ## [0.1.0] - 2026-12-02
 
 First release.
