@@ -109,3 +109,11 @@ Tell the user the output path, the theme and the paper, and any warnings. Remind
 - **A stop has no label.** Too many places sit close together. Move them apart on the grid, use a bigger paper (`a3`) or split the map in two.
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts. `--no-webfonts` skips the font link on purpose.
 - **An extra blank page prints.** Set margins to "None" and scale to 100%.
+
+## Related skills
+
+When the job grows past map-md, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/map-md.
+
+- `itinerary-md`, when the places form a trip itinerary: `/plugin install itinerary-md@artifacts`
+- `hunt-md`, when the map leads a treasure hunt: `/plugin install hunt-md@artifacts`
+- `passport-md`, when the stops need a stamp passport: `/plugin install passport-md@artifacts`
